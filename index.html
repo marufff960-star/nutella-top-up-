@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUTELLA - Official Top Up Center</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f5f7; color: #333; padding-bottom: 40px; }
+        
+        /* Header */
+        .header { background: #ffffff; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .logo-area { display: flex; align-items: center; gap: 10px; }
+        .logo-badge { background: #e60012; color: white; font-weight: 900; padding: 6px 10px; border-radius: 8px; font-size: 16px; letter-spacing: 1px; }
+        .header-title { font-size: 14px; font-weight: 600; color: #444; line-height: 1.2; }
+        .header-title span { display: block; font-size: 11px; color: #888; font-weight: 400; }
+
+        /* Banner */
+        .banner { background: linear-gradient(135deg, #4b1d96 0%, #8e2de2 100%); margin: 12px; border-radius: 12px; padding: 24px 20px; color: white; position: relative; overflow: hidden; box-shadow: 0 4px 12px rgba(75, 29, 150, 0.25); }
+        .banner h2 { font-size: 26px; font-weight: 900; letter-spacing: 1px; margin-bottom: 5px; text-transform: uppercase; }
+        .banner p { font-size: 13px; opacity: 0.9; }
+        .banner-tag { display: inline-block; background: #ffcc00; color: #222; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px; }
+
+        /* Section Title */
+        .section-title { font-size: 17px; font-weight: 700; margin: 18px 16px 12px; color: #111; }
+
+        /* Game Grid */
+        .game-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 0 16px; }
+        .game-card { text-align: center; cursor: pointer; position: relative; }
+        .game-icon-box { width: 100%; aspect-ratio: 1/1; background: #fff; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: bold; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border: 2px solid transparent; transition: 0.2s; position: relative; overflow: hidden; }
+        .game-card.active .game-icon-box { border-color: #e60012; background: #fff5f5; }
+        .game-card.active::after { content: "✓"; position: absolute; top: 0; left: 0; background: #e60012; color: white; font-size: 11px; width: 20px; height: 20px; border-bottom-right-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .hot-badge { position: absolute; top: 0; left: 0; background: #ff4500; color: white; font-size: 9px; font-weight: bold; padding: 2px 6px; border-bottom-right-radius: 8px; }
+        .game-name { font-size: 11px; margin-top: 6px; color: #333; font-weight: 500; line-height: 1.2; }
+        .game-card.active .game-name { color: #e60012; font-weight: 700; }
+
+        /* Selected Game Bar */
+        .selected-bar { background: linear-gradient(90deg, #2b1055, #7597de); color: white; margin: 20px 16px 12px; padding: 12px 16px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; }
+        .selected-bar h3 { font-size: 15px; }
+        .secure-badge { font-size: 11px; background: rgba(255,255,255,0.2); padding: 3px 8px; border-radius: 20px; }
+
+        /* Form Box */
+        .box { background: #fff; margin: 12px 16px; padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .step-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: #222; display: flex; align-items: center; gap: 6px; }
+        .step-num { background: #e60012; color: white; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+        
+        input, select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; margin-bottom: 10px; outline: none; }
+        input:focus { border-color: #e60012; }
+
+        /* Package Grid */
+        .pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .pkg-item { border: 1.5px solid #e0e0e0; border-radius: 8px; padding: 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+        .pkg-item.selected { border-color: #e60012; background: #fff2f2; }
+        .pkg-diamond { font-size: 14px; font-weight: 700; color: #222; }
+        .pkg-price { font-size: 13px; color: #e60012; font-weight: 600; margin-top: 3px; }
+
+        /* Payment Box */
+        .pay-info { background: #f8f9fa; padding: 10px; border-radius: 8px; font-size: 12px; color: #444; margin-bottom: 10px; border-left: 3px solid #e60012; }
+        .btn-order { width: 100%; background: #e60012; color: white; border: none; padding: 14px; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px; box-shadow: 0 4px 10px rgba(230, 0, 18, 0.3); }
+        .btn-order:active { transform: scale(0.98); }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-area">
+            <div class="logo-badge">NUTELLA</div>
+            <div class="header-title">Official Top Up<span>Fast & Trusted Shop</span></div>
+        </div>
+        <div style="font-size: 20px;">👤</div>
+    </div>
+
+    <!-- Banner -->
+    <div class="banner">
+        <div class="banner-tag">NUTELLA TOP UP</div>
+        <h2>TOPUP NOW!</h2>
+        <p>২৪ ঘণ্টা নিরাপদ ও দ্রুত গেম টপ-আপ সেবা</p>
+    </div>
+
+    <!-- Game Selection -->
+    <div class="section-title">Game Selection</div>
+    <div class="game-grid">
+        <div class="game-card active" onclick="selectGame(this, 'Free Fire')">
+            <div class="game-icon-box" style="background: #ffedd5; color: #ea580c;"><span class="hot-badge">HOT</span>🔥</div>
+            <div class="game-name">Free Fire</div>
+        </div>
+        <div class="game-card" onclick="selectGame(this, 'Shell Top Up')">
+            <div class="game-icon-box" style="background: #fef9c3; color: #ca8a04;">🐚</div>
+            <div class="game-name">Shell Top Up</div>
+        </div>
+        <div class="game-card" onclick="selectGame(this, 'Call of Duty')">
+            <div class="game-icon-box" style="background: #e2e8f0; color: #1e293b;">🎯</div>
+            <div class="game-name">Call of Duty</div>
+        </div>
+        <div class="game-card" onclick="selectGame(this, 'Delta Force')">
+            <div class="game-icon-box" style="background: #dcfce7; color: #166534;">🪖</div>
+            <div class="game-name">Delta Force</div>
+        </div>
+        <div class="game-card" onclick="selectGame(this, 'Garena AOV')">
+            <div class="game-icon-box" style="background: #f3e8ff; color: #7e22ce;">⚔️</div>
+            <div class="game-name">Garena AOV</div>
+        </div>
+        <div class="game-card" onclick="selectGame(this, 'Undawn')">
+            <div class="game-icon-box" style="background: #fee2e2; color: #991b1b;">🧟</div>
+            <div class="game-name">Undawn</div>
+        </div>
+        <div class="game-card" onclick="selectGame(this, 'Speed Drifters')">
+            <div class="game-icon-box" style="background: #dbeafe; color: #1d4ed8;">🏎️</div>
+            <div class="game-name">Speed Drifters</div>
+        </div>
+        <div class="game-card" onclick="selectGame(this, 'Mobile Legends')">
+            <div class="game-icon-box" style="background: #fce7f3; color: #be185d;">🛡️</div>
+            <div class="game-name">MLBB</div>
+        </div>
+    </div>
+
+    <!-- Selected Game Bar -->
+    <div class="selected-bar">
+        <h3 id="selected-game-title">🔥 Free Fire</h3>
+        <span class="secure-badge">🛡️ 100% Secure Payment</span>
+    </div>
+
+    <!-- Step 1: Player UID -->
+    <div class="box">
+        <div class="step-title"><span class="step-num">1</span> Player ID (UID) দিন</div>
+        <input type="text" id="player-uid" placeholder="আপনার গেমের UID লিখুন (যেমন: 123456789)">
+    </div>
+
+    <!-- Step 2: Select Package -->
+    <div class="box">
+        <div class="step-title"><span class="step-num">2</span> প্যাকেজ সিলেক্ট করুন</div>
+        <div class="pkg-grid">
+            <div class="pkg-item selected" onclick="selectPkg(this, '25 Diamond - 25 Tk')">
+                <div class="pkg-diamond">💎 25 Diamond</div>
+                <div class="pkg-price">৳ 25 টাকা</div>
+            </div>
+            <div class="pkg-item" onclick="selectPkg(this, '115 Diamond - 85 Tk')">
+                <div class="pkg-diamond">💎 115 Diamond</div>
+                <div class="pkg-price">৳ 85 টাকা</div>
+            </div>
+            <div class="pkg-item" onclick="selectPkg(this, '240 Diamond - 170 Tk')">
+                <div class="pkg-diamond">💎 240 Diamond</div>
+                <div class="pkg-price">৳ 170 টাকা</div>
+            </div>
+            <div class="pkg-item" onclick="selectPkg(this, '610 Diamond - 420 Tk')">
+                <div class="pkg-diamond">💎 610 Diamond</div>
+                <div class="pkg-price">৳ 420 টাকা</div>
+            </div>
+            <div class="pkg-item" onclick="selectPkg(this, 'Weekly Membership - 165 Tk')">
+                <div class="pkg-diamond">👑 Weekly</div>
+                <div class="pkg-price">৳ 165 টাকা</div>
+            </div>
+            <div class="pkg-item" onclick="selectPkg(this, 'Monthly Membership - 790 Tk')">
+                <div class="pkg-diamond">👑 Monthly</div>
+                <div class="pkg-price">৳ 790 টাকা</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 3: Payment -->
+    <div class="box">
+        <div class="step-title"><span class="step-num">3</span> পেমেন্ট সম্পন্ন করুন</div>
+        <div class="pay-info">
+            নিচের নম্বরে <b>Send Money</b> করে Transaction ID (TrxID) দিন:<br>
+          
